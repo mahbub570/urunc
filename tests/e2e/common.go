@@ -93,7 +93,7 @@ func commonNewContainerCmd(a containerTestArgs) string {
 	if a.Memory != "" {
 		cmdBase += fmt.Sprintf("-m %s ", a.Memory)
 	}
-	if a.UID != 0 && a.GID != 0 {
+	if a.UID != 0 || a.GID != 0 {
 		cmdBase += fmt.Sprintf("-u %d:%d ", a.UID, a.GID)
 	}
 	for _, groupID := range a.Groups {

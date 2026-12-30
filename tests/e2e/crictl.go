@@ -113,7 +113,7 @@ func crictlNewContainerConfig(path string, a containerTestArgs) (string, error) 
 		}
 		containerConfig.Linux.Resources.MemoryLimitInBytes = mem
 	}
-	if a.UID != 0 && a.GID != 0 {
+	if a.UID != 0 || a.GID != 0 {
 		containerConfig.Linux.SecurityContext.RunAsUser = &criruntimeapi.Int64Value{Value: int64(a.UID)}
 		containerConfig.Linux.SecurityContext.RunAsGroup = &criruntimeapi.Int64Value{Value: int64(a.GID)}
 	}
